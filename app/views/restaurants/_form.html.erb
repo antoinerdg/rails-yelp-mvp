@@ -1,0 +1,7 @@
+<%= simple_form_for @restaurant do |f| %>
+  <%= f.input :name, label: "Nom du restaurant" %>
+  <%= f.input :address, label: "Adresse" %>
+  <%= f.input :phone_number, label: "Téléphone" %>
+  <%= f.input :category, label: "Catégorie", collection: Restaurant::CATEGORIES %>
+  <%= f.submit "Enregistrer", class: "btn btn-primary mt-2" %>
+<% end %>

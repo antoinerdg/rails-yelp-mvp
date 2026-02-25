@@ -1,0 +1,29 @@
+<h1><%= @restaurant.name %></h1>
+<p class="text-muted">
+  🍽 <%= @restaurant.category.capitalize %> &mdash; 📍 <%= @restaurant.address %>
+</p>
+<% if @restaurant.phone_number.present? %>
+  <p>📞 <%= @restaurant.phone_number %></p>
+<% end %>
+
+<hr>
+
+<h2 class="mt-4">Avis (<%= @restaurant.reviews.count %>)</h2>
+
+<% if @restaurant.reviews.empty? %>
+  <p class="text-muted">Aucun avis pour l'instant. Soyez le premier !</p>
+<% else %>
+  <% @restaurant.reviews.each do |review| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <p class="card-text"><%= review.content %></p>
+        <p class="fw-bold text-warning">⭐ <%= review.rating %> / 5</p>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+
+<hr>
+
+<h3 class="mt-4">Laisser un avis</h3>
+<%= render "reviews/form", restaurant: @restaurant, review: @review %>
